@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./server/.env
+    container_name: online-store-server
+    depends_on:
+      - mongodb
+
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "30313:27017"
+    volumes:
+      - mongodb-data:/data/db
+    container_name: online-store-mongodb
+
+volumes:
+  mongodb-data:
