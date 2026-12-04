@@ -10,9 +10,9 @@ const PORT = process.env.PORT || 5000;
 const app = express();
 
 app.use(cors())
-app.use(express.static(path.resolve(__dirname, 'static')))
 app.use(express.json());
 app.use('/api', router)
+app.use('/api/static', express.static(path.resolve(__dirname, 'static')))
 
 // Обработка ошибок
 app.use(errorHandler)
