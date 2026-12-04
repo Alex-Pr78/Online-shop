@@ -1,6 +1,4 @@
-﻿version: '3.8'
-
-services:
+﻿services:
   server:
     build: ./server
     ports:
@@ -16,6 +14,14 @@ services:
     volumes:
       - mongodb-data:/data/db
     container_name: online-store-mongodb
+
+  client:
+    build: ./client
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    container_name: online-store-client
 
 volumes:
   mongodb-data:
