@@ -1,4 +1,4 @@
-version: '3.8'
+﻿version: '3.8'
 
 services:
   server:
@@ -11,11 +11,8 @@ services:
     depends_on:
       - mongodb
 
-
   mongodb:
     image: mongo:latest
-    ports:
-      - "30313:27017"
     volumes:
       - mongodb-data:/data/db
     container_name: online-store-mongodb
