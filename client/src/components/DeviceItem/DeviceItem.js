@@ -49,3 +49,47 @@ export const DeviceItem = observer(({ device }) => {
             height={130}
             src={device.img ? `${API_URL}/static/${device.img}` : "/logo192.png"}
           />
+          <div
+            style={{
+              border: "1px solid #9a9696",
+              width: "100%",
+              marginTop: "1.5rem",
+            }}
+          ></div>
+          <div className="text-black-50 mt-2 d-flex justify-content-between align-items-center">
+            <div>
+              {hasDiscount && (
+                <Badge bg="danger" className="mr-2">
+                  -{Math.round(((device.originalPrice - device.price) / device.originalPrice) * 100)}%
+                </Badge>
+              )}
+              <span style={{ fontSize: "18px" }}>{device.price} руб.</span>
+            </div>
+            <div className="d-flex align-items-center">
+              <Image src={star} width={16} height={16} className="mr-1" />
+              <span>{device.rating}</span>
+              <Image src={commentIcon} width={16} height={16} className="ml-2 mr-1" />
+              <span>{commentCount}</span>
+            </div>
+          </div>
+          <div className="mt-2">
+            <h6>{device.name}</h6>
+          </div>
+          <div className="mt-auto">
+            <Button
+              variant="outline-primary"
+              size="sm"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                handleAddToBasket(device);
+              }}
+            >
+              В корзину
+            </Button>
+          </div>
+        </Card>
+      </Col>
+    </Link>
+  );
+});

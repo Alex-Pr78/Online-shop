@@ -78,3 +78,70 @@ export const DevicePage = observer(() => {
               e.target.src = "/logo192.png";
             }}
           />
+          <Row
+            style={{
+              background: "#cccccc6d",
+              margin: " 20px 0px 20px 20px",
+              padding: "10px",
+            }}
+          >
+            <strong>Артикул:</strong> {device._id}
+          </Row>
+        </Col>
+        <Col md={8}>
+          <h3>{device.name}</h3>
+          {discount > 0 && (
+            <Badge bg="danger" className="mb-2">
+              Скидка {discount}%
+            </Badge>
+          )}
+          <h4>{device.price} руб.</h4>
+          {device.originalPrice && device.originalPrice !== device.price && (
+            <h6 className="text-muted text-decoration-line-through">
+              {device.originalPrice} руб.
+            </h6>
+          )}
+          <p>Бренд: {device.brand?.name}</p>
+          <p>Тип: {device.type?.name}</p>
+          <p>Количество: {device.quantity}</p>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => handleAddToBasket(device)}
+          >
+            В корзину
+          </Button>
+          <ProductRating rating={device.rating} feedbacks={device.feedbacks} />
+        </Col>
+      </Row>
+      {infoList.length > 0 && (
+        <Row className="mt-4">
+          <Col md={8}>
+            <Card>
+              <Card.Header>Характеристики</Card.Header>
+              <Card.Body>
+                {infoList.map((info, index) => (
+                  <Row key={index} className="mb-2">
+                    <Col md={4}>
+                      <strong>{info.title}</strong>
+                    </Col>
+                    <Col md={8}>
+                      {info.description} {info.unit && `(${info.unit})`}
+                    </Col>
+                  </Row>
+                ))}
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      )}
+      {user.isAuth && (
+        <Row className="mt-4">
+          <Col md={8}>
+            <Button onClick={handleWriteFeedback}>Написать отзыв</Button>
+          </Col>
+        </Row>
+      )}
+    </Container>
+  );
+});
